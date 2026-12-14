@@ -13,3 +13,6 @@ function procesarCompra(usuario, producto) {
 }
 
 console.log (procesarCompra(usuario, producto));
+console.log (procesarCompra({nombre:"",edad:25,esMiembro:false,saldo:100}, producto));
+console.log (procesarCompra({nombre:"Pedro",edad:17,esMiembro:false,saldo:100}, {precio:101}));
+console.log (procesarCompra(usuario,{nombre:"Calzon",precio:30,stock:0}));
