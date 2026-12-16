@@ -4,5 +4,9 @@ while (i < 6){
     if (i ===2){
         continue;
     }
+
+    if (i === 4){
+        break;
+    }
     console.log(i);
 }
