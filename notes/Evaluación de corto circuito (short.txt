@@ -1,0 +1,44 @@
+Evaluación de corto circuito (short circuit evaluation) en JavaScript.
+
+Es una técnica en la cual JavaScript deja de evaluar una expresión lógica cuando ya sabe cual es el resultado final, ahorrando trabajo.
+
+Dividiéndose en tres partes:
+
+1. Falsy (Valores falsos)
+
+En JavaScript además de true y false, cualquier valor que pueda evaluarse como verdadero (truthy) o falso (falsy) dentro de una condición.
+
+Los únicos 6 valores falsy que existen son los siguientes, cualquier otro valor se considera Truthy
+
+-false
+-0
+-''
+-null
+-undefined
+-NaN (Not a Number)
+
+2. El operador OR (||) - Busca el primer Truthy
+
+Ejemplo
+let nombre = 'Chanchito feliz'
+let username = nombre || 'anonimo'
+console.log (username); //Imprime: 'Chanchito feliz'
+
+El operador evalúa de izquierda a derecha buscando el primer valor truthy y lo devuelve.
+En el ejemplo como nombre contiene 'Chanchito feliz' (un texto no vacio, por lo tato truthy), JavaScript hace un corto circuito: se detiene ahi, ignora 'anonimo' y asigna 'Chanchito feliz' a username.
+
+3. El operador AND (&&) - Busca el primer Falsy
+
+function fn1() {
+	console.log('soy función 1');
+	return true;
+}
+
+function fn2() {
+	console.log('soy función 2');
+	return false;
+}
+
+let x = fn1() && fn1();
+
+El operador && necesita que todo sea verdadero. Evalúa de izquierda a derecha buscando el primer valor falsy. si encuentra uno, se detiene (cortocircuito) porque ya es imposible que toda la expresión sea verdadera. si todos son truthy devuelve el último valor
