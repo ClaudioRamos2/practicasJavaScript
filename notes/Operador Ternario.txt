@@ -1,0 +1,12 @@
+Operador Ternario
+
+Es una forma corta y drecta de escribir una estructura condicional if ... else en una sola linea.
+
+Sintaxis
+
+Expresión ? 'si es true' : 'si es false'
+
+Se le llama ternario porque es el único operador en JavaScript que trabaja con tres partes.
+	-La condición(expresión): Algo que se evalúa como verdadero (true) o falso (false).
+	- El signo ? seguido del valor verdadero: Lo que se devuelve si se cumple la 	condición.
+	- Los dos puntos : seguidos del valor falso: Lo que se devuelve si no se cumple la 	condicion.
