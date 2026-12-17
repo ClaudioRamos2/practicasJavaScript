@@ -1,4 +1,4 @@
-function crearUsuario(name,email) {
+function crearUsuario(name,email) { //camelCase
     return {
         id: 1,
         email,
