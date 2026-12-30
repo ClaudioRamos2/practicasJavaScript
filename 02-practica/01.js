@@ -11,7 +11,7 @@ let usuarios = [
 ];
 
 function obtenerNombresMayusculas(arr) {
-    return arr.map(arr => arr.nombre.toUpperCase());
+    return arr.map(elemento => elemento.nombre.toUpperCase());
 }
 
 console.log(obtenerNombresMayusculas(usuarios));
