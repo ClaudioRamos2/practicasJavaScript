@@ -3,11 +3,11 @@
  * y devuelva el segundo numero mas grande distinto 
  */
 
-numeros = [10, 45, 30, 46];
+let numeros = [10, 45, 30, 46];
 
 function segundoMayor(arr) {
-    let mayor = 0;
-    let segunMayor = 0;
+    let mayor = -Infinity;
+    let segunMayor = -Infinity;
     for (let elemento of arr) {
         if (elemento > mayor) {
             segunMayor = mayor;
@@ -20,7 +20,7 @@ function segundoMayor(arr) {
         }
 
     }
-    return segunMayor === -Infinity ? null : segunMayor;
+    return segunMayor;
 }
 
 console.log(segundoMayor(numeros));
