@@ -69,6 +69,19 @@ function completarTarea(fn,arr,id) {
     return 'Tarea completada con exito';
 }
 
+//Function to delete a task
+function eliminarTarea(fn,arr,id){
+    const encontrada =  fn(arr,id);
+    if (typeof encontrada === 'string') {
+        return encontrada;
+    }
+
+    const indice = arr.indexOf(encontrada);
+    arr.splice(indice,1);
+    return 'Tarea eliminada correctamente';
+    
+}
+
 console.log('Bienvenido a To - DO list en consola');
 do {
     console.log('Que quieres hacer hoy');
@@ -82,10 +95,12 @@ do {
     opciones = parseInt(prompt('Ingrese la opcion con la cual quiere trabajar hoy'));
     switch (opciones) {
         case 1:
+            console.log('Agregar tarea');
             agregarTarea();
             console.log('Tareas actuales',tareas);
             break;
         case 2:
+            console.log('Buscar tarea');
             idBuscado = parseInt(prompt('Ingrese el id de la tarea: '));
             console.log(buscarTarea(tareas,idBuscado));
             break;
@@ -96,6 +111,10 @@ do {
             console.log(completarTarea(buscarTarea,tareas,idBuscado));
             break;
         case 4:
+            console.log('Eliminar tarea');
+            console.log('Tareas actuales',tareas);
+            idBuscado = parseInt(prompt('Ingrese el id de la tarea: '));
+            console.log(eliminarTarea(buscarTarea,tareas,idBuscado));
             break;
         case 5:
             break;
