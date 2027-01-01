@@ -2,13 +2,12 @@
  * Gestor de Treas (To - DO list en consola)
  *Maneja un estado centra(un array de treas y un contador de los dis automaticos)
  * */
-
 let tareas = [];
 let siguienteID = 1;
+let opciones = 0;
+let idBuscado = 0;
 
-
-
-//Funcion para agregar tareas
+//Function to be added for a task
 function agregarTarea() {
     let title = '';
     let priority = '';
@@ -46,13 +45,69 @@ function agregarTarea() {
         prioridad: priority,
         completada: false
     };
-    siguienteID ++;
+    siguienteID++;
     tareas.push(objeto);
     console.log('Tarea agregada correctamente');
 }
 
-agregarTarea();
-console.log(tareas);
+//Function to search for a task
+function buscarTarea(arr, id) {
+    const encontrada = arr.find(tarea => tarea.id === id);
+    return encontrada ? encontrada : 'Tarea no encontrada';
+}
+
+//Function for completing a task
+function completarTarea(fn,arr,id) {
+    const encontrada = fn(arr,id);
+    if (typeof encontrada === 'string'){
+        return encontrada;
+    }
+    if(encontrada.completada){
+        return 'La tarea ya esta completada';
+    }
+    encontrada.completada = true;
+    return 'Tarea completada con exito';
+}
+
+console.log('Bienvenido a To - DO list en consola');
+do {
+    console.log('Que quieres hacer hoy');
+    console.log('[1]...Agregar tarea');
+    console.log('[2]...Buscar tarea');
+    console.log('[3]...Completar tarea');
+    console.log('[4]...Eliminar tarea');
+    console.log('[5]...Obtener tareas por prioridad');
+    console.log('[6]...Obtener resumen');
+    console.log('[7]...Salir');
+    opciones = parseInt(prompt('Ingrese la opcion con la cual quiere trabajar hoy'));
+    switch (opciones) {
+        case 1:
+            agregarTarea();
+            console.log('Tareas actuales',tareas);
+            break;
+        case 2:
+            idBuscado = parseInt(prompt('Ingrese el id de la tarea: '));
+            console.log(buscarTarea(tareas,idBuscado));
+            break;
+        case 3:
+            console.log('Completar tareas');
+            console.log('Tareas actuales',tareas);
+            idBuscado = parseInt(prompt('Ingrese el id de la tarea: '));
+            console.log(completarTarea(buscarTarea,tareas,idBuscado));
+            break;
+        case 4:
+            break;
+        case 5:
+            break;
+        case 6:
+            break;
+        case 7:
+            break;
+        default:
+            console.log('Opción invalida');
+    }
+
+} while (opciones !== 7);
 
 
 
