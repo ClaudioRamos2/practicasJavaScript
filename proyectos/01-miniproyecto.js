@@ -6,6 +6,7 @@ let tareas = [];
 let siguienteID = 1;
 let opciones = 0;
 let idBuscado = 0;
+let prioridad = '';
 
 //Function to be added for a task
 function agregarTarea() {
@@ -57,12 +58,12 @@ function buscarTarea(arr, id) {
 }
 
 //Function for completing a task
-function completarTarea(fn,arr,id) {
-    const encontrada = fn(arr,id);
-    if (typeof encontrada === 'string'){
+function completarTarea(fn, arr, id) {
+    const encontrada = fn(arr, id);
+    if (typeof encontrada === 'string') {
         return encontrada;
     }
-    if(encontrada.completada){
+    if (encontrada.completada) {
         return 'La tarea ya esta completada';
     }
     encontrada.completada = true;
@@ -70,16 +71,24 @@ function completarTarea(fn,arr,id) {
 }
 
 //Function to delete a task
-function eliminarTarea(fn,arr,id){
-    const encontrada =  fn(arr,id);
+function eliminarTarea(fn, arr, id) {
+    const encontrada = fn(arr, id);
     if (typeof encontrada === 'string') {
         return encontrada;
     }
 
     const indice = arr.indexOf(encontrada);
-    arr.splice(indice,1);
+    arr.splice(indice, 1);
     return 'Tarea eliminada correctamente';
-    
+}
+
+//Function to validate options within a range
+function obtenerTareaPrioridad(arr, priority) {
+    if (!priority || priority.trim() === '') {
+        return 'Prioridad inválida';
+    }
+    let validarPrioridad = arr.filter(tarea => tarea.prioridad.trim().toLowerCase() === priority.trim().toLowerCase());
+    return (validarPrioridad.length > 0) ? validarPrioridad : 'Tareas no encontradas';
 }
 
 console.log('Bienvenido a To - DO list en consola');
@@ -97,28 +106,32 @@ do {
         case 1:
             console.log('Agregar tarea');
             agregarTarea();
-            console.log('Tareas actuales',tareas);
+            console.log('Tareas actuales', tareas);
             break;
         case 2:
             console.log('Buscar tarea');
             idBuscado = parseInt(prompt('Ingrese el id de la tarea: '));
-            console.log(buscarTarea(tareas,idBuscado));
+            console.log(buscarTarea(tareas, idBuscado));
             break;
         case 3:
             console.log('Completar tareas');
-            console.log('Tareas actuales',tareas);
+            console.log('Tareas actuales', tareas);
             idBuscado = parseInt(prompt('Ingrese el id de la tarea: '));
-            console.log(completarTarea(buscarTarea,tareas,idBuscado));
+            console.log(completarTarea(buscarTarea, tareas, idBuscado));
             break;
         case 4:
             console.log('Eliminar tarea');
-            console.log('Tareas actuales',tareas);
+            console.log('Tareas actuales', tareas);
             idBuscado = parseInt(prompt('Ingrese el id de la tarea: '));
-            console.log(eliminarTarea(buscarTarea,tareas,idBuscado));
+            console.log(eliminarTarea(buscarTarea, tareas, idBuscado));
             break;
         case 5:
+            console.log('Obtener tareas por prioridad');
+            prioridad = prompt('Ingrese la prioridad( Baja, Media o Alta): ');
+            console.log(obtenerTareaPrioridad(tareas, prioridad));
             break;
         case 6:
+            console.log('Obtener resumen');
             break;
         case 7:
             break;
