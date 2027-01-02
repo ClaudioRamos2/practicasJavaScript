@@ -91,6 +91,32 @@ function obtenerTareaPrioridad(arr, priority) {
     return (validarPrioridad.length > 0) ? validarPrioridad : 'Tareas no encontradas';
 }
 
+//Function to obtain a summary of the statistics
+function obtenerResumen(arr){
+
+    if (arr.length ===0){
+        return 'Aun no hay tareas disponibles';
+    }
+    
+    let resumen = {
+        total: arr.length,
+        completadas: 0,
+        pendientes: 0,
+        porcentajeCompletado:0,
+    };
+
+   for (const tarea of arr){
+        if(tarea.completada){
+            resumen.completadas++;
+        }else{
+            resumen.pendientes++;
+        }
+   }
+
+   resumen.porcentajeCompletado = Number(((resumen.completadas / resumen.total) * 100).toFixed(2));
+   return resumen;
+}
+
 console.log('Bienvenido a To - DO list en consola');
 do {
     console.log('Que quieres hacer hoy');
@@ -132,6 +158,7 @@ do {
             break;
         case 6:
             console.log('Obtener resumen');
+            console.log(obtenerResumen(tareas));
             break;
         case 7:
             break;
